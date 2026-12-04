@@ -170,6 +170,18 @@
                         <span [innerHTML]="client.keyword | highlight:searchTerm()"></span>
                       </p>
                     }
+                    @if (client.email) {
+                      <p class="mb-1">
+                        <b>E-Mail:</b><br>
+                        <span [innerHTML]="client.email | highlight:searchTerm()"></span>
+                      </p>
+                    }
+                    @if (client.telephone) {
+                      <p class="mb-1">
+                        <b>Telefon:</b><br>
+                        <span [innerHTML]="client.telephone | highlight:searchTerm()"></span>
+                      </p>
+                    }
                     @if (client.comment) {
                       <b>Kommentar:</b>
                       <p class="mb-1" [innerHTML]="client.comment | highlight:searchTerm()"></p>

@@ -34,6 +34,8 @@ interface ClientSearchResult {
   lastName: string;
   firstName: string;
   comment: string;
+  email: string;
+  telephone: string;
   type: string;
   matchedCategories: MatchedCategory[];
 }
