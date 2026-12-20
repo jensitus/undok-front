@@ -179,7 +179,7 @@
                     @if (client.telephone) {
                       <p class="mb-1">
                         <b>Telefon:</b><br>
-                        <span [innerHTML]="client.telephone | highlight:searchTerm()"></span>
+                        <span [innerHTML]="client.telephone | highlight:searchTerm():'phone'"></span>
                       </p>
                     }
                     @if (client.comment) {
