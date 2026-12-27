@@ -9,7 +9,7 @@ import {AsyncPipe, CommonModule, DatePipe} from '@angular/common';
 import {CsvService} from '../service/csv.service';
 import {AllCounseling} from '../model/all-counseling';
 import {takeUntil} from 'rxjs/operators';
-import {currentDate, currentDateTime} from '../../common/helper/date-utility';
+import {formatDate} from '../../common/helper/date-utility';
 import {saveAs} from '../../common/helper/file-utility';
 import {NgbHighlight, NgbPaginationModule} from '@ng-bootstrap/ng-bootstrap';
 import {FormsModule} from '@angular/forms';
@@ -79,6 +79,6 @@ export class ShowCounselingsComponent implements OnInit, OnDestroy {
     this.csvService
         .downloadCsv('/service/undok/counselings')
         .pipe(takeUntil(this.unsubscribe$))
-        .subscribe(blob => saveAs(blob, currentDate + '-counselings.csv'));
+        .subscribe(blob => saveAs(blob, formatDate(new Date()) + '-counselings.csv'));
   }
 }
